@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/lora/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+:root {
+  /* Navy */
+  --navy-950: #040D1A;
+  --navy-900: #071528;
+  --navy-800: #0D2045;
+  --navy-700: #102856;
+  --navy-600: #163672;
+  /* Blue */
+  --blue-600: #1A4FC4;
+  --blue-500: #2563EB;
+  --blue-400: #3B82F6;
+  --blue-300: #60A5FA;
+  --blue-100: #DBEAFE;
+  /* Gold */
+  --gold-600: #92680D;
+  --gold-500: #B8860B;
+  --gold-400: #D4AF37;
+  --gold-300: #E8C84A;
+  --gold-200: #F5D96E;
+  --gold-100: #FEF3C7;
+  --gold-glow: #FFD700;
+  /* White / Neutral */
+  --white: #FFFFFF;
+  --gray-50: #F8FAFF;
+  --gray-100: #EEF2FF;
+  --gray-200: #E0E7FF;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --gray-800: #1E293B;
+  /* Gradients */
+  --grad-hero: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 50%, #0D1F4A 100%);
+  --grad-card: linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  --grad-gold: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-300) 50%, var(--gold-500) 100%);
+  --grad-blue: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-400) 100%);
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-blue-600: var(--blue-600);
+  --color-blue-500: var(--blue-500);
+  --color-blue-400: var(--blue-400);
+  --color-blue-300: var(--blue-300);
+  --color-blue-100: var(--blue-100);
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
+  --color-gold-200: var(--gold-200);
+  --color-gold-100: var(--gold-100);
+  --color-gold-glow: var(--gold-glow);
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-400: var(--gray-400);
+  --color-gray-600: var(--gray-600);
+  --color-gray-800: var(--gray-800);
+  --font-serif: "Lora", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--gray-50);
+  color: var(--navy-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Glass card ── */
+.glass {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.glass-dark {
+  background: rgba(4,13,26,0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Gold shimmer border ── */
+.gold-border {
+  border: 1px solid;
+  border-image: linear-gradient(135deg, #D4AF37, #F5D96E, #D4AF37) 1;
+}
+
+/* ── Glow effects ── */
+.glow-gold {
+  box-shadow: 0 0 24px rgba(212,175,55,0.35), 0 0 48px rgba(212,175,55,0.15);
+}
+.glow-blue {
+  box-shadow: 0 0 24px rgba(37,99,235,0.4), 0 0 48px rgba(37,99,235,0.15);
+}
+.glow-white {
+  box-shadow: 0 4px 32px rgba(255,255,255,0.08);
+}
+
+/* ── Gradient text ── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5D96E 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-blue-gradient {
+  background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hero mesh ── */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(37,99,235,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(212,175,55,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(13,32,69,0.8) 0%, transparent 80%),
+    var(--grad-hero);
+}
+
+/* ── Card hover lift ── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(4,13,26,0.18), 0 4px 16px rgba(37,99,235,0.12);
+}
+
+/* ── Stripe pattern ── */
+.stripe-bg {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.015) 10px,
+    rgba(255,255,255,0.015) 20px
+  );
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-950); }
+::-webkit-scrollbar-thumb { background: var(--gold-500); border-radius: 3px; }
+
+::selection { background: var(--gold-400); color: var(--navy-950); }
+:focus-visible { outline: 2px solid var(--gold-400); outline-offset: 2px; }
+
+/* ── Better font rendering ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p, span, a, button, input, select, textarea, label, th, td {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Ensure text is always visible against hero dark backgrounds ── */
+.hero-text { color: rgba(255,255,255,0.95) !important; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.hero-subtext { color: rgba(255,255,255,0.65) !important; }
+
+/* ── Gold shimmer animation ── */
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gold-shimmer {
+  background: linear-gradient(135deg, #92680D, #D4AF37, #F5D96E, #D4AF37, #92680D);
+  background-size: 200% 200%;
+  animation: goldShimmer 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Smooth page transitions ── */
+.page-enter {
+  animation: pageIn 0.4s ease both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Better card shadows ── */
+.card-pro {
+  box-shadow: 0 1px 3px rgba(4,13,26,0.06), 0 4px 16px rgba(4,13,26,0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card-pro:hover {
+  box-shadow: 0 4px 8px rgba(4,13,26,0.10), 0 16px 40px rgba(4,13,26,0.12);
+  transform: translateY(-2px);
+}
